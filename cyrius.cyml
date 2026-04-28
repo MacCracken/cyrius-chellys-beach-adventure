@@ -1,0 +1,80 @@
+[package]
+name = "cyrius-chellys-beach-adventure"
+version = "${file:VERSION}"
+description = "Chelly's Beach Adventure — 2.5D cascade-reel slot machine in Cyrius. Carrier-wave demo for Cyrius-as-secure-gaming-industry-OS."
+license = "GPL-3.0-only"
+repository = "https://github.com/MacCracken/cyrius-chellys-beach-adventure"
+language = "cyrius"
+cyrius = "5.6.29-1"
+
+# cyrius-chellys-beach-adventure is a 2.5D cascade-reel slot machine
+# game in Cyrius. It serves two purposes simultaneously:
+#
+# 1. COMMERCIAL DEMO — prove Cyrius as a secure gaming-industry OS
+#    pitchable to Konami / IGT / Scientific Games / Light & Wonder /
+#    Aristocrat and other slot-machine manufacturers. Casino floors
+#    currently run embedded Linux / Windows / QNX with massive supply-
+#    chain surface. Cyrius offers:
+#      - Zero-dep 29KB compiler (no supply-chain risk vector)
+#      - Byte-identical cross-platform builds (reproducible QA and
+#        tamper-evident audit — exactly what GLI-11 / GLI-19 labs
+#        check)
+#      - sigil for provable-fair RNG signing (native, not bolted on)
+#      - kavach for game-isolation between titles on the same cabinet
+#      - Smaller attack surface than Linux
+#    This is a $30B+ enterprise market. The game is the wedge.
+#
+# 2. GAME DESIGN — original beach-themed cascade-reel slot with modern
+#    mechanicism: wild symbols, bonus rounds, COLUMN-cascade (entire
+#    column cascades on wild, NOT individual-tile cascade), standard
+#    9-10-J-Q-K-A low-tier symbols plus original high-tier character
+#    symbols. Slot mechanics are industry-convention, not game-
+#    specific IP — design distinctiveness comes from theme, characters,
+#    and audio-visual polish.
+#
+# Dep chain:
+#   mabda     — GPU rendering (2.5D reels, column-cascade animations,
+#               bonus-round scenes, beach parallax)
+#   kiran     — game engine (input, scene, reel state machine)
+#   shravan   — audio (celebration music, bonus-round fanfare,
+#               original SFX matching slot-industry feel)
+#   hisab     — vector / transform math
+#   sigil     — PROVABLE-FAIR RNG (cryptographically signed random
+#               sequences — native feature, not bolted on; single
+#               biggest technical advantage over incumbent slot-OSes)
+#   kavach    — game-state sandboxing (demo the isolation story)
+#   sankoch   — save / session-state compression
+#   abaco     — RTP (return-to-player) probability math; paytable
+#               computation; bonus-round expected-value calculation
+#
+# Regulatory context: for a DEMO we don't need full GLI-11 / GLI-19
+# certification — we need a compelling, reproducible, auditable
+# cascade-reel slot that makes the technical argument. Full
+# certification comes AFTER a manufacturer commits.
+
+[build]
+entry = "src/main.cyr"
+output = "build/cyrius-chellys-beach-adventure"
+
+[deps]
+stdlib = [
+    "syscalls",
+    "alloc",
+    "fmt",
+    "io",
+    "fs",
+    "str",
+    "string",
+    "vec",
+    "args",
+    "hashmap",
+    "process",
+    "thread",
+    "fnptr",
+    "chrono",
+    "tagged",
+    "assert",
+    "mabda",
+    "sankoch",
+    "sigil",
+]
